@@ -1,7 +1,7 @@
 import Todo from "../models/Todo.js";
 
 export const createTodo = async (req, res) => {
-  const { title, priority, dueDate } = req.body;
+  const { title, description, priority, dueDate } = req.body;
 
   if (!title?.trim()) {
     return res
@@ -12,6 +12,7 @@ export const createTodo = async (req, res) => {
   try {
     const todo = await Todo.create({
       title: title,
+      description: description || "",
       dueDate: dueDate || null,
       priority: priority || "Low",
       user: req.user._id,
@@ -52,7 +53,7 @@ export const getTodoById = async (req, res) => {
   }
 };
 export const updateTodo = async (req, res) => {
-  const { title, completed, priority, dueDate } = req.body;
+  const { title, description, completed, priority, dueDate } = req.body;
   try {
     const todo = await Todo.findOne({ _id: req.params.id, user: req.user._id });
     if (!todo) {
@@ -61,6 +62,7 @@ export const updateTodo = async (req, res) => {
         .json({ success: false, message: "Todo not found" });
     }
     if (title !== undefined) todo.title = title;
+    if (description !== undefined) todo.description = description;
     if (completed !== undefined) todo.completed = completed;
     if (priority !== undefined) todo.priority = priority;
     if (dueDate !== undefined) todo.dueDate = dueDate || null;

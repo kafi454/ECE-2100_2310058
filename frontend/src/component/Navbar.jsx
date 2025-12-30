@@ -1,5 +1,5 @@
 import React from "react";
-import image from "../assets/passport_imresizer.jpg";
+
 import { Link } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 
@@ -19,7 +19,7 @@ const Navbar = () => {
                     src={
                       user.profilePic
                         ? `http://localhost:5000/images/${user.profilePic}`
-                        : image
+                        : `https://ui-avatars.com/api/?name=${user.name}&background=random`
                     }
                     alt="Picture"
                   />

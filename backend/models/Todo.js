@@ -9,6 +9,12 @@ const todoSchema = new mongoose.Schema(
       minlength: [3, "Title must be at least 3 characters long"],
       maxlength: [100, "Title cannot exceed 100 characters"],
     },
+    description: {
+      type: String,
+      trim: true,
+      maxlength: [500, "Description cannot exceed 500 characters"],
+      default: "",
+    },
     completed: {
       type: Boolean,
       default: false,

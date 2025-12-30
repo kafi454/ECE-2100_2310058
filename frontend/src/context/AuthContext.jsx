@@ -9,8 +9,8 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     const user = JSON.parse(localStorage.getItem("user"));
-    if (user.user?.token) {
-      axios.defaults.headers.common["Authorization"] = `Bearer ${user.token}`;
+    if (user?.user?.token) {
+      axios.defaults.headers.common["Authorization"] = `Bearer ${user.user.token}`;
       setUser(user.user);
     }
     setLoading(false);

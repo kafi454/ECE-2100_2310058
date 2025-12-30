@@ -1,6 +1,6 @@
 import express from "express";
 import { protect } from "../middleware/auth.js";
-import { createTodo, getTodos } from "../controller/todoControllers.js";
+import { createTodo, getTodos, getTodoById, updateTodo, deleteTodo } from "../controller/todoControllers.js";
 
 const router = express.Router();
 router.use(protect);
@@ -10,6 +10,6 @@ router.use(protect);
 
 router.route("/").get(getTodos).post(createTodo);
 
-router.route("/:id").get().put().delete();
+router.route("/:id").get(getTodoById).put(updateTodo).delete(deleteTodo);
 
 export default router;

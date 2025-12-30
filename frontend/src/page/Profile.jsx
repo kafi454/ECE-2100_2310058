@@ -1,5 +1,5 @@
 import React from "react";
-import image from "../assets/passport_imresizer.jpg";
+
 import { AuthContext } from "../context/AuthContext";
 import { updateProfile } from "../service/api";
 
@@ -33,7 +33,9 @@ const Profile = () => {
         <img
           className="w-24 h-24 rounded-full object-cover mx-auto mb-4"
           src={
-            user.profilePic ? `http://localhost:5000${user.profilePic}` : image
+            user.profilePic
+              ? `http://localhost:5000${user.profilePic}`
+              : `https://ui-avatars.com/api/?name=${user.name}&background=random`
           }
           alt="Picture"
         />

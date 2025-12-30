@@ -6,10 +6,10 @@ const API = axios.create({
 
 API.interceptors.request.use((req) => {
   const user = JSON.parse(localStorage.getItem("user"));
-  if (user.user?.token) {
+  if (user?.user?.token) {
     req.headers.Authorization = `Bearer ${user.user.token}`;
-    return req;
   }
+  return req;
 });
 
 export const fetchTodos = () => API.get("/todos");
